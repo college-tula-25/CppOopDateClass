@@ -1,12 +1,13 @@
 #pragma once
 #include <iostream>
+#include <string>
 #include <stdexcept>
 
 template <typename T>
 class IComparable
 {
 public:
-	virtual int Compare(const T& other) = 0;
+	virtual int CompareTo(const T& other) = 0;
 };
 
 class Date : public IComparable<Date>
@@ -22,16 +23,13 @@ public:
 	Date(int day, int month, int year);
 	Date();
 
-	Date operator=(const Date& other);
-	Date operator=(Date&& other);
-
-	bool IsLeapYear(int year) const;
+	static bool IsLeapYear(int year);
 
 	int Day() const;
 	int Month() const;
 	int Year() const;
 
-	int operator[](std::string key);
+	int operator[](std::string key) const;
 
 	friend bool operator<(const Date& left, const Date& right);
 	friend bool operator>=(const Date& left, const Date& right);
@@ -40,18 +38,23 @@ public:
 	friend bool operator==(const Date& left, const Date& right);
 	friend bool operator!=(const Date& left, const Date& right);
 
-	int Compare(const Date& other) override;
+	int CompareTo(const Date& other) override;
+	static int Compare(Date& left, Date& right);
+
+	int TotalDays();
+	int YearDays();
 	
-	Date AddDays(int days);
+	//Date AddDays(int days);
 	Date AddMonth(int month);
 	Date AddYear(int year);
 
-	friend Date operator+(const Date& date, int days);
+	//friend Date operator+(const Date& date, int days);
 
-	int DateSpan(const Date& other);
+	//int DateSpan(const Date& other);
 
-	static Date Now();
+	//static Date Now();
 
 	friend std::ostream& operator<<(std::ostream& out, const Date& date);
 };
+
 

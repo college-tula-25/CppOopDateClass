@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="CppOopDateClass/CppOopDateClass.vcxproj" />
+  <Project Path="CppOopDateClass/CppOopDateClass.vcxproj" Id="cb14873d-c452-43a6-9d9c-4265281dbd28" />
 </Solution>
