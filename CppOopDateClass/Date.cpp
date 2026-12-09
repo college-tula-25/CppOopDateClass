@@ -79,14 +79,58 @@ int Date::YearDays()
 	return days;
 }
 
-Date Date::AddMonth(int month)
+Date Date::AddDays(int days)
 {
+	
+	int currentMonthDays{};
+	int currentMonth{ this->month };
+	int years{};
+
+	if (days > 0)
+	{
+		currentMonthDays = monthDays[this->month] - this->day;
+		if (this->month == 2)
+			currentMonthDays += IsLeapYear(this->year);
+
+		while (days >= currentMonthDays)
+		{
+			days -= currentMonthDays;
+			if (!days)
+			{
+				currentMonthDays = monthDays[currentMonth];
+				break;
+			}
+			currentMonth++;
+			if (currentMonth > 12)
+			{
+				years++;
+				currentMonth = 1;
+			}
+			currentMonthDays = monthDays[currentMonth];
+			if (currentMonth == 2)
+				currentMonthDays += IsLeapYear(this->year + years);
+		}
+		this->day = currentMonthDays;
+		this->month = currentMonth;
+		this->year += years;	
+	}
+	else
+	{
+
+	}
 	
 }
 
-Date Date::AddYear(int year)
+Date Date::AddMonth(int monthes)
 {
-	this->year += year;
+	this->month += monthes;
+	AddYear(this->month / 12);
+	this->month %= 12;
+}
+
+Date Date::AddYear(int years)
+{
+	this->year += years;
 	return *this;
 }
 

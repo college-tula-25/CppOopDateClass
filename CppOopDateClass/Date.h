@@ -44,9 +44,9 @@ public:
 	int TotalDays();
 	int YearDays();
 	
-	//Date AddDays(int days);
-	Date AddMonth(int month);
-	Date AddYear(int year);
+	Date AddDays(int days);
+	Date AddMonth(int monthes);
+	Date AddYear(int years);
 
 	//friend Date operator+(const Date& date, int days);
 
