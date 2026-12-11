@@ -97,7 +97,7 @@ Date Date::AddDays(int days)
 			days -= currentMonthDays;
 			if (!days)
 			{
-				currentMonthDays = monthDays[currentMonth];
+				days = monthDays[currentMonth];
 				break;
 			}
 			currentMonth++;
@@ -110,14 +110,33 @@ Date Date::AddDays(int days)
 			if (currentMonth == 2)
 				currentMonthDays += IsLeapYear(this->year + years);
 		}
-		this->day = currentMonthDays;
-		this->month = currentMonth;
-		this->year += years;	
+		this->day = days;
 	}
 	else
 	{
-
+		currentMonthDays = this->day;
+		days = -days;
+		
+		while (days >= currentMonthDays)
+		{
+			days -= currentMonthDays;
+			currentMonth--;
+			if (currentMonth < 1)
+			{
+				currentMonth = 12;
+				years--;
+			}
+			if (!days)
+				break;
+			currentMonthDays = monthDays[currentMonth];
+			if (currentMonth == 2)
+				currentMonthDays += IsLeapYear(this->year + years);
+		}
+		this->day = monthDays[currentMonth] - days;
 	}
+	this->month = currentMonth;
+	this->year += years;
+	return *this;
 	
 }
 
@@ -126,6 +145,7 @@ Date Date::AddMonth(int monthes)
 	this->month += monthes;
 	AddYear(this->month / 12);
 	this->month %= 12;
+	return *this;
 }
 
 Date Date::AddYear(int years)
